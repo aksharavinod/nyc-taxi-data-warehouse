@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+
+credentials/
+*.json
+
+.dbt/
+target/
+logs/
+
+.vscode/
+.env
