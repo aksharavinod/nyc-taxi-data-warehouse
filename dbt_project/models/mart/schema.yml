@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: daily_trip_summary
+    description: "Daily aggregated NYC taxi trip metrics."
+
+    columns:
+      - name: trip_date
+        description: "Date of the taxi trips."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_trips
+        description: "Number of taxi trips for the day."
+        data_tests:
+          - not_null
+
+      - name: avg_fare_amount
+        description: "Average fare amount for the day."
+        data_tests:
+          - not_null
+
+      - name: total_revenue
+        description: "Total revenue generated for the day."
+        data_tests:
+          - not_null
+
+      - name: avg_trip_distance
+        description: "Average trip distance for the day."
+        data_tests:
+          - not_null
+
+      - name: avg_trip_duration_minutes
+        description: "Average trip duration in minutes for the day."
+        data_tests:
+          - not_null

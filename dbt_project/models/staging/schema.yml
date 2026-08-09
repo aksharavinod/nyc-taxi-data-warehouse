@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_taxi_trips
+    description: "Cleaned and standardized NYC taxi trip records."
+
+    columns:
+      - name: vendor_id
+        description: "Identifier of the taxi technology provider."
+        data_tests:
+          - not_null
+
+      - name: pickup_datetime
+        description: "Timestamp when the trip started."
+        data_tests:
+          - not_null
+
+      - name: dropoff_datetime
+        description: "Timestamp when the trip ended."
+        data_tests:
+          - not_null
+
+      - name: trip_date
+        description: "Calendar date derived from pickup_datetime."
+        data_tests:
+          - not_null
+
+      - name: trip_distance
+        description: "Distance traveled during the trip."
+        data_tests:
+          - not_null
+
+      - name: fare_amount
+        description: "Base fare amount for the trip."
+        data_tests:
+          - not_null
+
+      - name: total_amount
+        description: "Total amount charged for the trip."
+        data_tests:
+          - not_null
+
+      - name: trip_duration_minutes
+        description: "Trip duration calculated from pickup and dropoff timestamps."
+        data_tests:
+          - not_null
