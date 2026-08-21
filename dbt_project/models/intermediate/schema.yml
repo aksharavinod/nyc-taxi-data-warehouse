@@ -1,0 +1,58 @@
+version: 2
+
+models:
+
+  - name: int_trips_enriched
+    description: "Enriched taxi trip records with derived analytical attributes."
+
+    columns:
+
+      - name: vendor_id
+        description: "Identifier of the taxi technology provider."
+        data_tests:
+          - not_null
+
+      - name: pickup_datetime
+        description: "Timestamp when the trip started."
+        data_tests:
+          - not_null
+
+      - name: dropoff_datetime
+        description: "Timestamp when the trip ended."
+        data_tests:
+          - not_null
+
+      - name: trip_date
+        description: "Calendar date derived from pickup_datetime."
+        data_tests:
+          - not_null
+
+      - name: trip_distance
+        description: "Distance traveled during the trip."
+        data_tests:
+          - not_null
+
+      - name: fare_amount
+        description: "Base fare amount for the trip."
+        data_tests:
+          - not_null
+
+      - name: trip_duration_minutes
+        description: "Trip duration calculated from pickup and dropoff timestamps."
+        data_tests:
+          - not_null
+
+      - name: fare_per_mile
+        description: "Fare amount divided by trip distance."
+        data_tests:
+          - not_null
+
+      - name: pickup_hour
+        description: "Hour of the day when the trip started."
+        data_tests:
+          - not_null
+
+      - name: is_weekend
+        description: "Indicates whether the trip occurred on Saturday or Sunday."
+        data_tests:
+          - not_null

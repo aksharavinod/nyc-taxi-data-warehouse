@@ -11,7 +11,7 @@ SELECT
 
     AVG(trip_duration_minutes) AS avg_trip_duration_minutes
 
-FROM {{ ref('stg_taxi_trips') }}
+FROM {{ ref('int_trips_enriched') }}
 
 GROUP BY trip_date
 ORDER BY trip_date

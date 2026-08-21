@@ -3,7 +3,7 @@ from google.oauth2 import service_account
 
 PROJECT_ID = "nyc-taxi-dw-498208"
 
-KEY_PATH = r"E:\Projects\nyc-taxi-dw\credentials\nyc-taxi-dw-498208-8c0419e0c8d7.json"
+KEY_PATH = "/opt/airflow/project/credentials/nyc-taxi-dw-498208-8c0419e0c8d7.json"
 
 credentials = service_account.Credentials.from_service_account_file(
     KEY_PATH
@@ -25,6 +25,9 @@ SELECT
     fare_amount,
     total_amount
 FROM `bigquery-public-data.new_york_taxi_trips.tlc_yellow_trips_2018`
+WHERE pickup_datetime >= '2018-01-01'
+  AND pickup_datetime < '2019-01-01'
+ORDER BY pickup_datetime
 LIMIT 100000
 """
 

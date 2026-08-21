@@ -6,23 +6,23 @@ models:
 
     columns:
       - name: trip_date
-        description: "Date of the taxi trips."
+        description: "Calendar date of the taxi trips."
         data_tests:
           - not_null
           - unique
 
       - name: total_trips
-        description: "Number of taxi trips for the day."
+        description: "Total number of valid taxi trips for the day."
         data_tests:
           - not_null
 
       - name: avg_fare_amount
-        description: "Average fare amount for the day."
+        description: "Average fare amount in USD for the day."
         data_tests:
           - not_null
 
       - name: total_revenue
-        description: "Total revenue generated for the day."
+        description: "Total revenue in USD for the day."
         data_tests:
           - not_null
 

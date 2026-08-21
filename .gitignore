@@ -1,13 +1,42 @@
-venv/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
 
-credentials/
-*.json
+# Virtual environments
+venv/
+airflow_env/
+airflow/.env
 
-.dbt/
-target/
-logs/
+# dbt local config
+dbt_project/.dbt/
 
+# Credentials
+credentials/*.json
+!credentials/.gitkeep
+
+# Airflow
+airflow/logs/
+airflow/airflow.db
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+
+# VS Code
 .vscode/
-.env
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# IDE
+.idea/
+
+# Temporary files
+*.log
