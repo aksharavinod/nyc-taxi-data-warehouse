@@ -10,6 +10,20 @@
 An end-to-end cloud data engineering pipeline that ingests NYC Taxi trip data into Google BigQuery, transforms it using dbt, validates data quality with Great Expectations, and orchestrates the complete workflow using Apache Airflow running in Docker.
 
 ---
+## Skills Demonstrated
+
+- Python ETL Development
+- SQL Data Modeling
+- Data Warehouse Design
+- BigQuery
+- dbt Transformations
+- Data Quality Validation
+- Apache Airflow
+- Docker
+- Cloud Data Engineering
+
+---
+
 ## Project Highlights
 
 - End-to-end ELT pipeline using modern data engineering tools
@@ -19,6 +33,7 @@ An end-to-end cloud data engineering pipeline that ingests NYC Taxi trip data in
 - Modular SQL transformations with dbt
 - Data quality validation using Great Expectations
 - Multi-layer warehouse architecture (Raw → Staging → Intermediate → Mart)
+  
 
 ## Project Overview
 
@@ -35,26 +50,34 @@ The pipeline performs the following:
 
 ---
 
-## Architecture
-
 ```mermaid
-flowchart TD
+flowchart LR
 
 A[NYC Taxi Dataset]
+B[Python Ingestion]
+C[(BigQuery Raw)]
+D[(dbt Staging)]
+E[(dbt Intermediate)]
+F[(dbt Mart)]
+G[Great Expectations]
+H[Apache Airflow]
 
-A --> B[Python Ingestion]
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
 
-B --> C[BigQuery Raw Layer]
+C -. Validate .-> G
+D -. Validate .-> G
+E -. Validate .-> G
+F -. Validate .-> G
 
-C --> D[dbt Staging Models]
-
-D --> E[dbt Intermediate Models]
-
-E --> F[dbt Mart Models]
-
-F --> G[Great Expectations Validation]
-
-G --> H[Apache Airflow Orchestration]
+H --> B
+H --> G
+H --> D
+H --> E
+H --> F
 ```
 ---
 
